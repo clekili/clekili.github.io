@@ -14,237 +14,300 @@
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
   <style>
+    /* Graphite on sketchbook paper, with one terracotta coloured pencil */
     :root {
-      --bg: #fbfaf7;
-      --card: #ffffff;
-      --text: #1a1a19;
-      --muted: #6f6e69;
-      --line: #e7e5df;
-      --accent: #c8522c;
-      --accent-soft: #f6d9cc;
-      --sans: "Inter Tight", system-ui, -apple-system, sans-serif;
-      --serif: "Instrument Serif", Georgia, serif;
-      --mono: "JetBrains Mono", ui-monospace, monospace;
-      color-scheme: light dark;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #111211;
-        --card: #181a18;
-        --text: #ecebe6;
-        --muted: #8f8e88;
-        --line: #262825;
-        --accent: #e8794f;
-        --accent-soft: #4a2a1e;
-      }
+      --paper: #f6f3ec;
+      --graphite: #2d2c2a;
+      --soft: #6b6862;
+      --faint: #b9b4aa;
+      --pencil: #c2502a;
+      --hand: "Caveat", "Comic Sans MS", cursive;
+      --body: "Kalam", "Comic Sans MS", cursive;
+      /* irregular radii make boxes look drawn by hand */
+      --wobble: 255px 12px 225px 14px / 14px 225px 12px 255px;
+      --wobble-2: 12px 225px 14px 255px / 255px 14px 225px 12px;
+      color-scheme: light;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      background: var(--bg); color: var(--text);
-      font: 400 17px/1.6 var(--sans);
+      background-color: var(--paper);
+      /* paper tooth + faint sketchbook grid */
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .18 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+        linear-gradient(rgba(45, 44, 42, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(45, 44, 42, .035) 1px, transparent 1px);
+      background-size: 220px 220px, 28px 28px, 28px 28px;
+      color: var(--graphite);
+      font: 300 18px/1.6 var(--body);
       -webkit-font-smoothing: antialiased;
     }
-    a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; transition: color .15s, text-decoration-color .15s; }
-    a:hover { color: var(--accent); text-decoration-color: currentColor; }
-    em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--accent); }
+    a { color: inherit; text-decoration: none; }
     .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
-    .mono { font: 400 12px/1.4 var(--mono); letter-spacing: .04em; color: var(--muted); }
+    .pencil { color: var(--pencil); }
+
+    /* A wobbly graphite line, used for rules and underlines */
+    .rule, .list li::after, .scribble-link::after {
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3.2 C 40 1.6, 80 4.6, 120 2.9 S 200 1.8, 240 3.6 S 290 2.4, 299 3' fill='none' stroke='%232d2c2a' stroke-width='1.3' stroke-linecap='round' opacity='.75'/%3E%3Cpath d='M3 3.8 C 50 2.6, 90 4.2, 140 3.3 S 230 2.4, 297 3.4' fill='none' stroke='%232d2c2a' stroke-width='.6' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    }
 
     /* ---------- Hero ---------- */
-    .hero { position: relative; min-height: 82vh; display: flex; flex-direction: column; overflow: hidden; }
-    #field { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(#000 65%, transparent); mask-image: linear-gradient(#000 65%, transparent); }
+    .hero { position: relative; min-height: 84vh; display: flex; flex-direction: column; overflow: hidden; }
+    #field { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
     .hero .wrap { position: relative; width: 100%; pointer-events: none; }
     .hero a { pointer-events: auto; }
-    .top { display: flex; justify-content: space-between; align-items: center; padding-top: 28px; }
-    .me { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 500; }
-    .me img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
-    .hero .body { margin-top: auto; padding-bottom: 72px; }
-    h1 { font: 600 clamp(56px, 11vw, 128px)/.92 var(--sans); letter-spacing: -.05em; }
-    h1 em { letter-spacing: -.02em; }
-    .whoami { margin-top: 28px; font-size: clamp(19px, 2.1vw, 22px); line-height: 1.45; letter-spacing: -.01em; }
-    .whoami .lead { white-space: nowrap; }
-    .whoami .more { display: block; color: var(--muted); max-width: 560px; margin-top: 6px; }
+    .top { display: flex; justify-content: space-between; align-items: center; padding-top: 26px; font-size: 17px; }
+    .top .name { font: 700 26px/1 var(--hand); }
+    .top .clock { color: var(--soft); }
 
+    .hero .body { margin-top: auto; padding-bottom: 64px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
+    h1 { font: 700 clamp(72px, 13vw, 150px)/.85 var(--hand); letter-spacing: -.01em; }
+    h1 .b { position: relative; color: var(--pencil); white-space: nowrap; }
+    h1 .b svg { position: absolute; left: -2%; bottom: .04em; width: 104%; height: .16em; overflow: visible; }
+    h1 .b path { fill: none; stroke: var(--pencil); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw 1.4s .4s ease-out forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+
+    .whoami { margin-top: 40px; font-size: clamp(19px, 2.1vw, 23px); line-height: 1.5; max-width: 600px; }
+    .whoami .lead { white-space: nowrap; font-weight: 400; }
+    .whoami .more { display: block; color: var(--soft); margin-top: 6px; }
     /* All roles share one grid cell, so the slot keeps the width of the longest: no reflow on change */
-    .swap { display: inline-grid; font-family: var(--serif); font-style: italic; color: var(--accent); font-size: 1.1em; }
-    .swap > span { grid-area: 1 / 1; white-space: nowrap; opacity: 0; transform: translateY(35%); transition: opacity .45s, transform .45s; }
-    .swap > span.on { opacity: 1; transform: none; }
-    .swap > span.off { transform: translateY(-35%); }
+    .swap { display: inline-grid; font: 700 1.3em/1 var(--hand); color: var(--pencil); }
+    .swap > span { grid-area: 1 / 1; white-space: nowrap; opacity: 0; transform: translateY(30%) rotate(-2deg); transition: opacity .45s, transform .45s; }
+    .swap > span.on { opacity: 1; transform: rotate(-2deg); }
+    .swap > span.off { transform: translateY(-30%) rotate(-2deg); }
+
+    .roles { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .role {
+      position: relative; padding: 8px 20px 10px; font: 700 22px/1 var(--hand);
+      border: 2px solid var(--graphite); border-radius: var(--wobble);
+      background: var(--paper); transition: transform .2s, background .2s;
+    }
+    .role:nth-child(2) { border-radius: var(--wobble-2); transform: rotate(.8deg); }
+    .role:nth-child(3) { transform: rotate(-.6deg); }
+    .role sup { font-size: 14px; color: var(--pencil); margin-right: 4px; }
+    .role:hover { transform: rotate(-1.5deg) scale(1.04); background: #fff8ee; }
+
+    /* Pencil portrait with a handwritten note */
+    .portrait { position: relative; width: 200px; justify-self: end; margin-bottom: 40px; }
+    .portrait .frame {
+      position: relative; padding: 8px; background: #fffdf8;
+      border: 2px solid var(--graphite); border-radius: var(--wobble-2);
+      transform: rotate(2.5deg); box-shadow: 3px 4px 0 rgba(45, 44, 42, .12);
+    }
+    .portrait img { display: block; width: 100%; height: auto; border-radius: 4px 10px 6px 12px; mix-blend-mode: multiply; }
+    .portrait .tape { position: absolute; top: -12px; left: 50%; width: 70px; height: 22px; margin-left: -35px; background: rgba(230, 220, 190, .75); transform: rotate(-4deg); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+    .note { font: 700 22px/1.1 var(--hand); color: var(--pencil); }
+    .portrait .note { position: absolute; left: -36px; bottom: -46px; transform: rotate(-5deg); }
+    .portrait .note svg { position: absolute; left: 100%; top: -24px; width: 46px; height: 30px; margin-left: 4px; }
+    .arrow { fill: none; stroke: var(--pencil); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
     /* ---------- Sections ---------- */
-    section { padding: 88px 0 0; }
-    h2 { font: 400 13px/1 var(--mono); letter-spacing: .04em; color: var(--muted); margin-bottom: 24px; }
-    h2 span { color: var(--accent); margin-right: 10px; }
-    .sub { font: 400 13px/1 var(--mono); letter-spacing: .04em; color: var(--muted); margin: 40px 0 16px; }
+    section { padding-top: 92px; }
+    h2 { position: relative; display: inline-flex; align-items: center; gap: 14px; font: 700 40px/1 var(--hand); margin-bottom: 28px; }
+    h2 .num { position: relative; display: inline-grid; place-items: center; width: 48px; height: 48px; font-size: 26px; color: var(--pencil); }
+    h2 .num svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    h2 .num path { fill: none; stroke: var(--pencil); stroke-width: 2; stroke-linecap: round; }
+    h2 .note { position: absolute; left: calc(100% + 26px); top: 4px; font-size: 22px; transform: rotate(-4deg); white-space: nowrap; }
+    h2 .note svg { position: absolute; left: -34px; top: 10px; width: 30px; height: 20px; }
 
     /* Patents */
-    .patents { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .patents { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
     .patent {
-      display: block; text-decoration: none; background: var(--card);
-      border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px 22px;
-      transition: border-color .2s, transform .2s;
+      position: relative; display: block; padding: 18px 22px 20px; background: #fffdf8;
+      border: 2px solid var(--graphite); border-radius: var(--wobble);
+      box-shadow: 4px 5px 0 rgba(45, 44, 42, .12); transition: transform .25s;
     }
-    .patent:hover { color: inherit; border-color: var(--accent); transform: translateY(-2px); }
-    .patent svg { display: block; width: 100%; height: auto; color: var(--text); margin-bottom: 18px; }
-    .patent svg text { font-family: var(--serif); font-style: italic; font-size: 15px; fill: currentColor; }
-    .patent svg .box { fill: var(--card); stroke: currentColor; stroke-width: 1.3; }
-    .patent svg .wire { stroke: currentColor; stroke-width: 1; fill: none; opacity: .7; }
-    .patent svg .state { font-family: var(--mono); font-style: normal; font-size: 12px; }
-    .patent svg .msg { fill: var(--accent); }
+    .patent:nth-child(1) { transform: rotate(-.7deg); }
+    .patent:nth-child(2) { transform: rotate(.6deg); border-radius: var(--wobble-2); }
+    .patent:hover { transform: rotate(0) translateY(-3px); }
+    .patent svg { display: block; width: 100%; height: auto; margin-bottom: 12px; }
+    .patent svg .sk { filter: url(#rough); }
+    .patent svg text { font: 700 19px var(--hand); fill: var(--graphite); }
+    .patent svg .box { fill: #fffdf8; stroke: var(--graphite); stroke-width: 1.8; }
+    .patent svg .wire { stroke: var(--graphite); stroke-width: 1.3; fill: none; }
+    .patent svg .state { font: 400 14px var(--body); }
+    .patent svg .msg { fill: var(--pencil); }
     .patent svg .hit { animation: hit 3.2s infinite; }
-    @keyframes hit { 0%, 55% { fill: var(--card); } 62%, 85% { fill: var(--accent-soft); } 100% { fill: var(--card); } }
-    .patent svg .ripple { fill: none; stroke: var(--accent); stroke-width: 1.3; }
-    .patent h3 { font: 500 18px/1.3 var(--sans); letter-spacing: -.015em; }
-    .patent h3 em { font-size: 1.12em; }
-    .patent p { margin-top: 10px; }
-    .patent .read { margin-top: 14px; font-size: 14px; color: var(--muted); }
-    .patent:hover .read { color: var(--accent); }
+    @keyframes hit { 0%, 55% { fill: #fffdf8; } 62%, 85% { fill: #f3d2c2; } 100% { fill: #fffdf8; } }
+    .patent svg .ripple { fill: none; stroke: var(--pencil); stroke-width: 1.6; }
+    .patent .fig { font: 700 20px/1 var(--hand); color: var(--soft); text-align: center; margin: -4px 0 12px; }
+    .patent h3 { font: 700 27px/1.1 var(--hand); }
+    .patent h3 .pencil { display: block; }
+    .patent p { color: var(--soft); font-size: 15px; margin-top: 8px; }
+    .patent .read { display: inline-block; margin-top: 10px; font-weight: 400; }
+    .patent:hover .read { color: var(--pencil); }
 
     /* Lists */
     .list { list-style: none; }
-    .list li { display: grid; grid-template-columns: 1fr auto; gap: 2px 24px; padding: 16px 0; border-top: 1px solid var(--line); }
-    .list li:last-child { border-bottom: 1px solid var(--line); }
-    .list b { font-weight: 500; font-size: 18px; letter-spacing: -.01em; }
-    .list .what { color: var(--muted); font-size: 15px; }
-    .list .when { grid-column: 2; grid-row: 1; text-align: right; }
-    .list .now { color: var(--accent); }
-
-    /* Role buttons */
-    .roles { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
-    .role {
-      display: inline-flex; align-items: center; gap: 9px; padding: 10px 18px;
-      border: 1px solid var(--line); border-radius: 999px; background: var(--bg);
-      font-size: 15px; text-decoration: none; transition: border-color .2s, color .2s, background .2s;
-    }
-    .role sup { font: 400 10px/1 var(--mono); color: var(--accent); }
-    .role:hover { border-color: var(--text); color: var(--text); }
+    .list li { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 0 24px; padding: 14px 0 16px; }
+    .list li::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; }
+    .list li:nth-child(even)::after { transform: scaleX(-1); }
+    .list b { font: 700 27px/1.15 var(--hand); }
+    .list .what { color: var(--soft); font-size: 16px; }
+    .list .when { grid-column: 2; grid-row: 1; align-self: center; color: var(--soft); font-size: 16px; }
+    .list .now { color: var(--pencil); font: 700 22px/1 var(--hand); }
+    .sub { font: 700 30px/1 var(--hand); margin: 44px 0 6px; color: var(--soft); }
 
     /* Angel investing */
-    .invest p { font-size: clamp(20px, 2.4vw, 24px); line-height: 1.45; letter-spacing: -.015em; max-width: 640px; }
+    .invest p { font-size: clamp(20px, 2.4vw, 24px); line-height: 1.5; max-width: 640px; }
+    .invest p .pencil { font: 700 1.3em/1 var(--hand); }
     .btn {
-      display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; padding: 12px 22px;
-      border-radius: 999px; background: var(--text); color: var(--bg); font-weight: 500; text-decoration: none;
-      transition: background .2s;
+      display: inline-block; margin-top: 22px; padding: 10px 26px 12px; font: 700 26px/1 var(--hand);
+      color: var(--paper); background: var(--graphite); border-radius: var(--wobble-2);
+      transform: rotate(-1deg); transition: transform .2s, background .2s;
     }
-    .btn:hover { background: var(--accent); color: var(--bg); }
+    .btn:hover { background: var(--pencil); transform: rotate(1deg) scale(1.04); }
 
     /* Footer */
-    footer { padding: 120px 0 56px; }
-    footer .mail { display: inline-block; font: 500 clamp(22px, 3vw, 28px)/1.2 var(--sans); letter-spacing: -.02em; text-decoration: none; }
-    footer .links { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    footer { padding: 110px 0 56px; }
+    .scribble-link { position: relative; display: inline-block; }
+    .scribble-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 6px; transform-origin: left; transform: scaleX(0); transition: transform .35s ease-out; }
+    .scribble-link:hover::after { transform: scaleX(1); }
+    footer .mail { font: 700 clamp(34px, 5vw, 48px)/1.1 var(--hand); }
+    footer .links { margin-top: 18px; font-size: 17px; color: var(--soft); }
 
-    @media (max-width: 720px) {
-      .hero { min-height: 78vh; }
-      .hero .body { padding-bottom: 48px; }
+    @media (max-width: 760px) {
+      .hero { min-height: 0; }
+      .hero .body { grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 48px; }
+      .portrait { order: -1; width: 140px; justify-self: start; margin-left: 8px; }
+      .portrait .note { left: calc(100% + 54px); bottom: 40px; }
+      .portrait .note svg { left: -52px; top: 0; transform: scaleX(-1) rotate(-30deg); }
       .whoami .lead { white-space: normal; }
       .whoami .nb { white-space: nowrap; }
       .patents { grid-template-columns: 1fr; }
+      h2 .note { display: none; }
       section { padding-top: 72px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
+      h1 .b path { stroke-dashoffset: 0; }
     }
   </style>
 </head>
 <body>
 
+<!-- Shared SVG filter: a slight wobble for "drawn" lines -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/>
+    <feDisplacementMap in="SourceGraphic" scale="3.2"/>
+  </filter>
+</svg>
+
 <header class="hero">
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="wrap top">
-    <a class="me" href="#"><img src="images/can-lekili-portrait.jpg" alt="Portrait of Can Lekili" width="900" height="900">Can Lekili</a>
-    <span class="mono" id="clock">New York</span>
+    <a class="name" href="#">Can Lekili</a>
+    <span class="clock" id="clock">New York</span>
   </div>
   <div class="wrap body">
-    <h1>Thing <em>builder.</em></h1>
-    <p class="whoami">
-      <span class="lead">I'm Can, a theoretical physicist <span class="nb">turned <span class="swap" id="swap"><span class="on">software engineer.</span><span aria-hidden="true">inventor.</span><span aria-hidden="true">angel investor.</span></span></span></span>
-      <span class="more">Twelve years of shipping software, seven of them as an engineering lead at Palantir. Now building something new in stealth.</span>
-    </p>
-    <nav class="roles" aria-label="Sections">
-      <a class="role" href="#inventor"><sup>01</sup>Inventor</a>
-      <a class="role" href="#engineer"><sup>02</sup>Software engineer</a>
-      <a class="role" href="#investor"><sup>03</sup>Angel investor</a>
-    </nav>
+    <div>
+      <h1>Thing <span class="b">builder.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C 60 4, 140 16, 200 8 S 280 6, 296 10 M 30 16 C 100 10, 180 18, 270 13"/></svg></span></h1>
+      <p class="whoami">
+        <span class="lead">I'm Can, a theoretical physicist <span class="nb">turned <span class="swap" id="swap"><span class="on">software engineer.</span><span aria-hidden="true">inventor.</span><span aria-hidden="true">angel investor.</span></span></span></span>
+        <span class="more">Twelve years of shipping software, seven of them as an engineering lead at Palantir. Now building something new in stealth.</span>
+      </p>
+      <nav class="roles" aria-label="Sections">
+        <a class="role" href="#inventor"><sup>01</sup>Inventor</a>
+        <a class="role" href="#engineer"><sup>02</sup>Software engineer</a>
+        <a class="role" href="#investor"><sup>03</sup>Angel investor</a>
+      </nav>
+    </div>
+    <figure class="portrait">
+      <div class="frame">
+        <span class="tape"></span>
+        <img src="images/can-lekili-sketch.jpg" alt="Pencil sketch of Can Lekili" width="480" height="480">
+      </div>
+      <figcaption class="note">that's me!<svg viewBox="0 0 46 30" aria-hidden="true"><path class="arrow" d="M2 26 C 14 26, 30 20, 38 4 M 38 4 L 30 8 M 38 4 L 40 13"/></svg></figcaption>
+    </figure>
   </div>
 </header>
 
 <main class="wrap">
 
   <section id="inventor">
-    <h2><span>01</span>Patents</h2>
+    <h2><span class="num">01<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 5 C 12 2, 2 16, 5 28 S 22 47, 36 41 S 48 20, 38 9 C 33 5, 26 4, 20 6"/></svg></span>Patents
+      <span class="note"><svg viewBox="0 0 30 20" aria-hidden="true"><path class="arrow" d="M28 4 C 18 2, 8 8, 3 16 M 3 16 L 4 8 M 3 16 L 11 15"/></svg>first-named inventor on both</span></h2>
     <div class="patents">
       <a class="patent" href="https://patents.google.com/patent/US20260228066A1/en">
         <svg viewBox="0 0 400 230" role="img" aria-label="Diagram: a message travels from application A through a shared bus to application C only">
-          <path class="wire" d="M100 55 L170 100 M300 55 L230 100 M100 175 L170 130 M300 175 L230 130"/>
-          <rect x="160" y="95" width="80" height="40" rx="3" class="box"/><text x="200" y="120" text-anchor="middle">bus</text>
-          <rect x="20" y="30" width="80" height="44" rx="3" class="box"/><text x="60" y="57" text-anchor="middle">App A</text>
-          <rect x="300" y="30" width="80" height="44" rx="3" class="box"/><text x="340" y="57" text-anchor="middle">App B</text>
-          <rect x="20" y="156" width="80" height="44" rx="3" class="box"/><text x="60" y="183" text-anchor="middle">App D</text>
-          <rect x="300" y="156" width="80" height="44" rx="3" class="box hit"/><text x="340" y="183" text-anchor="middle">App C</text>
+          <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="7" stroke="#2d2c2a" stroke-width="1" opacity=".55"/></pattern></defs>
+          <g class="sk">
+            <path class="wire" d="M100 55 L170 100 M300 55 L230 100 M100 175 L170 130 M300 175 L230 130"/>
+            <rect x="160" y="95" width="80" height="40" rx="3" fill="url(#hatch)" stroke="#2d2c2a" stroke-width="1.8"/>
+            <rect x="20" y="30" width="80" height="44" rx="3" class="box"/>
+            <rect x="300" y="30" width="80" height="44" rx="3" class="box"/>
+            <rect x="20" y="156" width="80" height="44" rx="3" class="box"/>
+            <rect x="300" y="156" width="80" height="44" rx="3" class="box hit"/>
+          </g>
+          <text x="200" y="121" text-anchor="middle" style="paint-order:stroke" stroke="#fffdf8" stroke-width="5">bus</text>
+          <text x="60" y="58" text-anchor="middle">App A</text><text x="340" y="58" text-anchor="middle">App B</text>
+          <text x="60" y="184" text-anchor="middle">App D</text><text x="340" y="184" text-anchor="middle">App C</text>
           <circle r="6" class="msg">
             <animateMotion path="M100 55 L170 100 L200 115 L230 130 L300 175" keyPoints="0;0;1;1" keyTimes="0;.08;.58;1" dur="3.2s" repeatCount="indefinite" calcMode="linear"/>
           </circle>
         </svg>
-        <h3>Cross-Application <em>Targeted Communications</em></h3>
-        <p class="mono">US 2026/0228066 A1 · First-named inventor</p>
-        <div class="read">Read the patent ↗</div>
+        <div class="fig">fig. 1</div>
+        <h3>Cross-Application <span class="pencil">Targeted Communications</span></h3>
+        <p>US 2026/0228066 A1 · First-named inventor</p>
+        <span class="read scribble-link">Read the patent ↗</span>
       </a>
       <a class="patent" href="https://patents.google.com/patent/US20260219902A1/en">
         <svg viewBox="0 0 400 230" role="img" aria-label="Diagram: three applications stay synchronized through a shared state">
-          <path class="wire" d="M200 110 L80 52 M200 110 L320 52 M200 110 L200 178" stroke-dasharray="3 4"/>
-          <circle cx="200" cy="110" r="22" class="ripple" opacity="0">
-            <animate attributeName="r" values="22;90" dur="2.6s" repeatCount="indefinite"/>
+          <g class="sk">
+            <path class="wire" d="M200 110 L80 52 M200 110 L320 52 M200 110 L200 178" stroke-dasharray="4 5"/>
+            <circle cx="200" cy="110" r="26" fill="url(#hatch)" stroke="#2d2c2a" stroke-width="1.8"/>
+            <rect x="30" y="28" width="100" height="48" rx="3" class="box js-app"/>
+            <rect x="270" y="28" width="100" height="48" rx="3" class="box js-app"/>
+            <rect x="150" y="160" width="100" height="48" rx="3" class="box js-app"/>
+          </g>
+          <circle cx="200" cy="110" r="26" class="ripple" opacity="0">
+            <animate attributeName="r" values="26;90" dur="2.6s" repeatCount="indefinite"/>
             <animate attributeName="opacity" values=".8;0" dur="2.6s" repeatCount="indefinite"/>
           </circle>
-          <circle cx="200" cy="110" r="22" class="box"/>
+          <circle cx="200" cy="110" r="15" fill="#fffdf8"/>
           <text x="200" y="115" text-anchor="middle" class="state js-state">v1</text>
-          <rect x="30" y="28" width="100" height="48" rx="3" class="box js-app"/><text x="80" y="48" text-anchor="middle">App A</text>
-          <text x="80" y="66" text-anchor="middle" class="state js-state">v1</text>
-          <rect x="270" y="28" width="100" height="48" rx="3" class="box js-app"/><text x="320" y="48" text-anchor="middle">App B</text>
-          <text x="320" y="66" text-anchor="middle" class="state js-state">v1</text>
-          <rect x="150" y="160" width="100" height="48" rx="3" class="box js-app"/><text x="200" y="180" text-anchor="middle">App C</text>
-          <text x="200" y="198" text-anchor="middle" class="state js-state">v1</text>
+          <text x="80" y="48" text-anchor="middle">App A</text><text x="80" y="68" text-anchor="middle" class="state js-state">v1</text>
+          <text x="320" y="48" text-anchor="middle">App B</text><text x="320" y="68" text-anchor="middle" class="state js-state">v1</text>
+          <text x="200" y="180" text-anchor="middle">App C</text><text x="200" y="200" text-anchor="middle" class="state js-state">v1</text>
         </svg>
-        <h3>Cross-Application <em>Shared States</em></h3>
-        <p class="mono">US 2026/0219902 A1 · First-named inventor</p>
-        <div class="read">Read the patent ↗</div>
+        <div class="fig">fig. 2</div>
+        <h3>Cross-Application <span class="pencil">Shared States</span></h3>
+        <p>US 2026/0219902 A1 · First-named inventor</p>
+        <span class="read scribble-link">Read the patent ↗</span>
       </a>
     </div>
   </section>
 
   <section id="engineer">
-    <h2><span>02</span>Work</h2>
+    <h2><span class="num">02<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 6 C 34 1, 47 14, 44 28 S 26 47, 12 40 S 1 20, 10 10 C 14 6, 22 4, 28 6"/></svg></span>Work</h2>
     <ul class="list">
-      <li><b>Stealth Startup</b><span class="when mono now">● Now</span><span class="what">Thing builder</span></li>
-      <li><b>Independent consulting</b><span class="when mono">2 years</span><span class="what">Early/mid stage startup consultant · Angel investor</span></li>
-      <li><b>Palantir Technologies</b><span class="when mono">7 years</span><span class="what">Engineering lead</span></li>
-      <li><b>Amazon Music</b><span class="when mono">1 year</span><span class="what">Software engineer</span></li>
-      <li><b>Siemens</b><span class="when mono">2 years</span><span class="what">Software engineer · Researcher</span></li>
+      <li><b>Stealth Startup</b><span class="when now">now ✶</span><span class="what">Thing builder</span></li>
+      <li><b>Independent consulting</b><span class="when">2 years</span><span class="what">Early/mid stage startup consultant · Angel investor</span></li>
+      <li><b>Palantir Technologies</b><span class="when">7 years</span><span class="what">Engineering lead</span></li>
+      <li><b>Amazon Music</b><span class="when">1 year</span><span class="what">Software engineer</span></li>
+      <li><b>Siemens</b><span class="when">2 years</span><span class="what">Software engineer · Researcher</span></li>
     </ul>
     <h3 class="sub">Education</h3>
     <ul class="list">
-      <li><b>Utrecht University</b><span class="when mono">Grad school</span><span class="what">Theoretical physics</span></li>
-      <li><b>Boğaziçi University</b><span class="when mono">Undergrad</span><span class="what">Physics</span></li>
+      <li><b>Utrecht University</b><span class="when">Grad school</span><span class="what">Theoretical physics</span></li>
+      <li><b>Boğaziçi University</b><span class="when">Undergrad</span><span class="what">Physics</span></li>
     </ul>
   </section>
 
   <section id="investor" class="invest">
-    <h2><span>03</span>Angel investing</h2>
-    <p>I angel invest in early-stage startups, and I'm most useful to founders building something <em>technically hard</em>.</p>
+    <h2><span class="num">03<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 4 C 10 4, 3 18, 6 30 S 24 47, 38 40 S 47 18, 36 8 C 31 4, 22 5, 16 9"/></svg></span>Angel investing</h2>
+    <p>I angel invest in early-stage startups, and I'm most useful to founders building something <span class="pencil">technically hard</span>.</p>
     <a class="btn" href="mailto:clekili@gmail.com?subject=Pitch">Pitch me →</a>
   </section>
 
-
   <footer>
-    <h2>Say hello</h2>
-    <a class="mail" href="mailto:clekili@gmail.com">clekili@gmail.com</a>
-    <div class="links mono">
-      <a href="https://www.linkedin.com/in/canlekili/">LinkedIn ↗</a>
-    </div>
+    <h2>Say hello</h2><br>
+    <a class="mail scribble-link" href="mailto:clekili@gmail.com">clekili@gmail.com</a>
+    <div class="links"><a class="scribble-link" href="https://www.linkedin.com/in/canlekili/">LinkedIn ↗</a></div>
   </footer>
 
 </main>
@@ -273,53 +336,53 @@
     }, 2400);
   }
 
-  // ---------- Hero flow field ----------
-  // Sparse particles drift through a slowly changing swirl field; the pointer stirs it.
+  // ---------- Hero: graphite flow field ----------
+  // Short pencil strokes drift through a slowly changing swirl field and build up like shading;
+  // the pointer stirs it.
   (() => {
     const canvas = document.getElementById('field');
     const ctx = canvas.getContext('2d');
     const hero = document.querySelector('.hero');
-    const scheme = matchMedia('(prefers-color-scheme: dark)');
-    let w, h, parts = [], running = true, fade, ink, hot;
+    let w, h, parts = [], running = true;
     const mouse = { x: -9999, y: -9999, vx: 0, vy: 0 };
 
-    function colors() {
-      const css = getComputedStyle(document.documentElement);
-      const rgb = hex => hex.trim().replace('#', '').match(/../g).map(x => parseInt(x, 16)).join(', ');
-      fade = `rgba(${rgb(css.getPropertyValue('--bg'))}, .09)`;
-      ink = `rgba(${rgb(css.getPropertyValue('--text'))}, .22)`;
-      hot = `rgba(${rgb(css.getPropertyValue('--accent'))}, .75)`;
-      ctx.fillStyle = css.getPropertyValue('--bg'); ctx.fillRect(0, 0, w, h);
-    }
     function resize() {
       const dpr = Math.min(devicePixelRatio || 1, 2);
       w = hero.clientWidth; h = hero.clientHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      parts = Array.from({ length: Math.min(900, Math.floor(w * h / 1300)) }, () => spawn({}));
-      colors();
+      ctx.lineCap = 'round';
+      parts = Array.from({ length: Math.min(700, Math.floor(w * h / 1700)) }, () => spawn({}));
     }
     function spawn(p) {
       p.x = Math.random() * w; p.y = Math.random() * h;
-      p.life = 80 + Math.random() * 220;
-      p.hot = Math.random() < .07;
+      p.life = 60 + Math.random() * 160;
+      p.hot = Math.random() < .05;
+      p.wt = .4 + Math.random() * .7;
       return p;
     }
     function step(t) {
-      ctx.fillStyle = fade; ctx.fillRect(0, 0, w, h);
+      // erase very slowly so strokes linger like smudged graphite
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0, 0, 0, .05)';
+      ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'source-over';
       const s = .0022;
       for (const p of parts) {
-        const a = Math.sin(p.x * s + t * .5) + Math.cos(p.y * s * 1.3 - t * .35);
-        const b = Math.cos(p.x * s * .7 - t * .25) - Math.sin(p.y * s * 1.1 + t * .4);
-        let vx = Math.cos(a * 1.6) * .9 + .3, vy = Math.sin(b * 1.6) * .9;
+        const a = Math.sin(p.x * s + t * .45) + Math.cos(p.y * s * 1.3 - t * .3);
+        const b = Math.cos(p.x * s * .7 - t * .22) - Math.sin(p.y * s * 1.1 + t * .35);
+        let vx = Math.cos(a * 1.6) * .8 + .25, vy = Math.sin(b * 1.6) * .8;
         const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
         if (d2 < 30000) {
           const f = 1 - d2 / 30000;
           vx += (-dy * .025 + mouse.vx * .3) * f;
           vy += (dx * .025 + mouse.vy * .3) * f;
         }
-        ctx.strokeStyle = p.hot ? hot : ink;
-        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x += vx, p.y += vy); ctx.stroke();
+        // a touch of hand jitter
+        const jx = (Math.random() - .5) * .5, jy = (Math.random() - .5) * .5;
+        ctx.strokeStyle = p.hot ? 'rgba(194, 80, 42, .55)' : 'rgba(45, 44, 42, .16)';
+        ctx.lineWidth = p.wt;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x += vx + jx, p.y += vy + jy); ctx.stroke();
         if (--p.life < 0 || p.x < -10 || p.x > w + 10 || p.y < -10 || p.y > h + 10) spawn(p);
       }
       mouse.vx *= .9; mouse.vy *= .9;
@@ -336,11 +399,10 @@
     });
     hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
     addEventListener('resize', resize);
-    scheme.addEventListener('change', colors);
     resize();
     if (reduceMotion) {
       // draw a still snapshot of the field instead of animating it
-      for (let i = 0; i < 60; i++) step(i / 60);
+      for (let i = 0; i < 80; i++) step(i / 60);
       return;
     }
     new IntersectionObserver(([e]) => {
@@ -360,7 +422,7 @@
       states[0].textContent = 'v' + version;
       apps.forEach((app, i) => setTimeout(() => {
         states[i + 1].textContent = 'v' + version;
-        app.style.fill = 'var(--accent-soft)';
+        app.style.fill = '#f3d2c2';
         setTimeout(() => { app.style.fill = ''; }, 500);
       }, 350 + i * 120));
     }, 2600);
