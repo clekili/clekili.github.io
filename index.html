@@ -1,113 +1,338 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="UTF-8">
-    <title>Can Lekili | Software Engineer</title>
-    <meta name="description" content="Personal website of software engineer Can Lekili.">
-    <meta name="keywords" content="Can, Lekili, software, engineer, programmer, developer, data, resume, CV, Java, Matlab, C++, C, SQL, HTML, CSS, JavaScript">
-    <link rel="shortcut icon" type="image/png" href="images/logo.png"/>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can Lekili</title>
+  <meta name="description" content="Can Lekili — theoretical physicist turned software engineer. Inventor on cross-application messaging patents. Seven years at Palantir; now building at a stealth startup in New York.">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --text: #16171a;
+      --muted: #5d6068;
+      --faint: #8b8e96;
+      --line: #e3e1da;
+      --accent: #2f5bd3;
+      --accent-soft: #e8eefc;
+      --radius: 14px;
+      --sans: "Inter", system-ui, -apple-system, sans-serif;
+      --serif: "Fraunces", Georgia, serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1013;
+        --surface: #17191d;
+        --text: #ecebe7;
+        --muted: #a2a5ad;
+        --faint: #747882;
+        --line: #2a2d33;
+        --accent: #8fb0ff;
+        --accent-soft: #1b2440;
+      }
+    }
 
-    <link rel='stylesheet prefetch' href='https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css'>
-    <link rel='stylesheet prefetch' href='https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.1/animate.min.css'>
-    <link rel='stylesheet prefetch' href='https://fonts.googleapis.com/css?family=Raleway:400,300,600'>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font: 400 17px/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
 
-    <link rel="stylesheet" href="css/style.css">
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    nav .mark { font-family: var(--serif); font-weight: 600; font-size: 19px; text-decoration: none; }
+    nav ul { display: flex; gap: 24px; list-style: none; }
+    nav ul a { text-decoration: none; color: var(--muted); font-size: 15px; }
+    nav ul a:hover { color: var(--text); }
 
-    <script>
-      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o), m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-        })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+    /* Hero */
+    .hero { padding: 104px 0 72px; }
+    .eyebrow {
+      font: 500 13px/1 var(--mono);
+      letter-spacing: .08em; text-transform: uppercase;
+      color: var(--accent);
+    }
+    .hero h1 {
+      font: 600 clamp(44px, 8vw, 76px)/1.02 var(--serif);
+      letter-spacing: -.02em;
+      margin: 18px 0 22px;
+    }
+    .hero p.lede { font-size: 21px; color: var(--muted); max-width: 640px; }
+    .hero .meta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px;
+      font-size: 14px; color: var(--muted); background: var(--surface);
+      text-decoration: none;
+    }
+    a.chip:hover { border-color: var(--accent); color: var(--text); }
 
-      ga('create', 'UA-87276034-2', 'auto');
-      ga('send', 'pageview');
+    /* Sections */
+    section { padding: 64px 0; border-top: 1px solid var(--line); }
+    section h2 {
+      font: 600 32px/1.2 var(--serif);
+      letter-spacing: -.01em;
+      margin: 10px 0 28px;
+    }
 
-    </script>
-  </head>
+    /* Patents */
+    #patents { border-top: none; padding-top: 24px; }
+    .patents { display: grid; gap: 20px; }
+    .patent {
+      position: relative;
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px 32px 28px;
+      text-decoration: none;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+    .patent::before {
+      content: ""; position: absolute; left: 0; top: 24px; bottom: 24px;
+      width: 3px; border-radius: 0 3px 3px 0; background: var(--accent);
+    }
+    .patent:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px -16px rgba(0,0,0,.25);
+    }
+    .patent .num {
+      display: inline-block;
+      font: 500 14px/1 var(--mono);
+      color: var(--accent); background: var(--accent-soft);
+      padding: 7px 10px; border-radius: 6px;
+    }
+    .patent h3 { font: 600 24px/1.3 var(--serif); margin: 16px 0 10px; }
+    .patent p { color: var(--muted); }
+    .patent dl {
+      display: flex; flex-wrap: wrap; gap: 8px 32px;
+      margin-top: 20px; padding-top: 18px; border-top: 1px dashed var(--line);
+      font-size: 14px;
+    }
+    .patent dt { color: var(--faint); font: 500 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+    .patent dd { color: var(--text); }
+    .patent .go { position: absolute; top: 30px; right: 30px; color: var(--faint); font-size: 20px; }
+    .patent:hover .go { color: var(--accent); }
 
+    /* Timeline */
+    .timeline { list-style: none; }
+    .timeline li {
+      display: grid; grid-template-columns: 160px 1fr; gap: 24px;
+      padding: 20px 0; border-bottom: 1px solid var(--line);
+    }
+    .timeline li:last-child { border-bottom: none; }
+    .timeline .when { font: 400 14px/1.9 var(--mono); color: var(--faint); }
+    .timeline h3 { font-size: 18px; font-weight: 600; }
+    .timeline .where { color: var(--muted); font-size: 15px; }
+    .timeline p { color: var(--muted); margin-top: 6px; }
+
+    /* Projects */
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .project {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden; text-decoration: none; transition: border-color .2s;
+    }
+    .project:hover { border-color: var(--accent); }
+    .project img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; border-bottom: 1px solid var(--line); }
+    .project div { padding: 18px 20px 20px; }
+    .project h3 { font-size: 17px; font-weight: 600; }
+    .project p { color: var(--muted); font-size: 15px; margin-top: 4px; }
+    .tags { font: 400 12px/1.5 var(--mono); color: var(--faint); margin-top: 10px; }
+
+    /* Misc */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .plain { list-style: none; }
+    .plain li { padding: 6px 0; color: var(--muted); }
+    .plain strong { color: var(--text); font-weight: 500; }
+    h4 { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin-bottom: 12px; }
+
+    .contact-links { display: flex; flex-wrap: wrap; gap: 12px; }
+    footer { padding: 40px 0 56px; color: var(--faint); font-size: 14px; }
+
+    @media (max-width: 680px) {
+      nav ul { gap: 16px; }
+      nav ul li.opt { display: none; }
+      .hero { padding: 64px 0 48px; }
+      .patent { padding: 26px 22px 22px; }
+      .patent .go { display: none; }
+      .timeline li { grid-template-columns: 1fr; gap: 2px; }
+      .projects, .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
 <body>
 
-<header class="masthead" id="head">
-  <div id="particles-js"></div>
-  <div class="container">
-    <h1 id="headName" class="not-selectable"> Can Lekili </h1>
-    <h5 id="occupation" class="not-selectable"> Software Engineer </h5>
-  </div>
-</header>
-
-<!-- Navigation Bar -->
-<div id="nav">
-  <nav class="navbar navbar-inverse navbar-static">
-    <ul class="nav navbar-nav">
-      <li><a class="navBtn not-selectable" href="#head">Home</a></li>
-      <li><a class="navBtn not-selectable" href="#about">About</a></li>
-      <li><a class="navBtn not-selectable" href="#portfolio">Work</a></li>
-      <li><a class="navBtn not-selectable" href="#contact">Contact</a></li>
+<nav>
+  <div class="wrap">
+    <a class="mark" href="#">Can Lekili</a>
+    <ul>
+      <li><a href="#patents">Patents</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li class="opt"><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
-  </nav>
-</div>
+  </div>
+</nav>
 
-<div id="about" class="about">
-  <div class="inner">
-    <div class="container" style="padding-top:250px;padding-bottom:50px;">
-      <img class="img-responsive img-circle" src="https://lh3.googleusercontent.com/-usDXGhcSrFk/AAAAAAAAAAI/AAAAAAAAAKk/rYWyh2XmvdY/s120-c/photo.jpg" style="margin:0 auto;"/>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Software Engineer · Inventor</div>
+    <h1>Can Lekili</h1>
+    <p class="lede">Theoretical physicist turned software engineer. Seven years at Palantir, now building something new at a stealth startup in New York.</p>
+    <div class="meta">
+      <span class="chip">New York, NY</span>
+      <a class="chip" href="#patents">2 patent publications</a>
+      <a class="chip" href="https://www.linkedin.com/in/canlekili/" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
-    <p> Thing builder in New York, NY. </p>
-  </div>
-</div>
-  
-<div id="portfolio" class="portfolio">
-  <ul>
-    <li>
-      <a href="https://clekili.github.io/fluid-simulator" class="normal">
-        <img class="img-responsive" src="https://res.cloudinary.com/ddqzltwv6/image/upload/v1480895001/fluid-simulator/ss5.png" width='100%'/>
+  </header>
+
+  <section id="patents">
+    <div class="eyebrow">Patents</div>
+    <h2>Inventions</h2>
+    <div class="patents">
+
+      <a class="patent" href="https://patents.google.com/patent/US20260228066A1/en" target="_blank" rel="noopener">
+        <span class="go">↗</span>
+        <span class="num">US 2026/0228066 A1</span>
+        <h3>Cross-Application Messaging System Including Targeted Communications</h3>
+        <p>A system that lets software applications discover one another and exchange targeted, one-to-one messages across a multi-application environment.</p>
+        <dl>
+          <div><dt>Filed</dt><dd>April 25, 2025</dd></div>
+          <div><dt>Published</dt><dd>August 6, 2026</dd></div>
+          <div><dt>Assignee</dt><dd>Palantir Technologies Inc.</dd></div>
+          <div><dt>Role</dt><dd>First-named inventor</dd></div>
+        </dl>
       </a>
-      <div class="info">
-        <h3><img src='https://res.cloudinary.com/ddqzltwv6/image/upload/v1480718048/fluid-simulator/logo.png' height='20px'/> Fluid Simulator</h3>
-        <p>2D fluid simulator.</p>
-      </div>
-    </li>
-    <li>
-      <a href="https://github.com/clekili/boardflix" class="normal">
-        <img class="img-responsive" src="https://res.cloudinary.com/ddqzltwv6/image/upload/v1480895064/ss_mgzisy.png" width='100%'/>
+
+      <a class="patent" href="https://patents.google.com/patent/US20260219902A1/en" target="_blank" rel="noopener">
+        <span class="go">↗</span>
+        <span class="num">US 2026/0219902 A1</span>
+        <h3>Cross-Application Messaging System Including Shared States</h3>
+        <p>A system that lets software applications discover one another and keep shared state synchronized across a multi-application environment.</p>
+        <dl>
+          <div><dt>Filed</dt><dd>April 25, 2025</dd></div>
+          <div><dt>Published</dt><dd>July 30, 2026</dd></div>
+          <div><dt>Assignee</dt><dd>Palantir Technologies Inc.</dd></div>
+          <div><dt>Role</dt><dd>First-named inventor</dd></div>
+        </dl>
       </a>
-      <div class="info">
-        <h3><img src="https://res.cloudinary.com/ddqzltwv6/image/upload/v1478904678/headerlogo_mrj9qd.png" height='20px' width='20px' /> Boardflix</h3>
-        <p>Board related videos on web.</p>
-      </div>
-    </li>
-  </ul>
-</div>
 
-<div id="contact" class="contact">
-  <h2 class="not-selectable">Contact</h2>
-  <p style="padding:20px">
-    <a href="mailto:clekili@gmail.com" style="color:#ffffff">clekili@gmail.com</a>
-  </p>
+    </div>
+  </section>
 
-  <div id="social">
-    <a href="https://github.com/clekili" target="_blank">
-      <div class="button" style="margin-left:0px;">
-        <img src="https://res.cloudinary.com/ddqzltwv6/image/upload/v1478757231/social/github.png" height="50" width="50" alt="" />
-      </div>
-    </a>
+  <section id="experience">
+    <div class="eyebrow">Experience</div>
+    <h2>Where I've worked</h2>
+    <ul class="timeline">
+      <li>
+        <div class="when">Now</div>
+        <div>
+          <h3>Stealth Startup</h3>
+          <div class="where">New York City</div>
+        </div>
+      </li>
+      <li>
+        <div class="when">7 years</div>
+        <div>
+          <h3>Palantir Technologies</h3>
+          <div class="where">New York City · Palo Alto</div>
+          <p>Seven years of software engineering, including the cross-application messaging work behind the patents above.</p>
+        </div>
+      </li>
+      <li>
+        <div class="when">Earlier</div>
+        <div>
+          <h3>Siemens</h3>
+          <div class="where">Data Analyst</div>
+          <p>Recruited as a data analyst midway through graduate studies in physics.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
 
-    <a href="https://www.linkedin.com/in/canlekili" target="_blank">
-      <div class="button">
-        <img src="https://res.cloudinary.com/ddqzltwv6/image/upload/v1478756005/social/LinkedIn.png" height="50" width="50" alt="" />
-      </div>
-    </a>
+  <section id="projects">
+    <div class="eyebrow">Projects</div>
+    <h2>Side projects</h2>
+    <div class="projects">
+      <a class="project" href="https://clekili.github.io/fluid-simulator" target="_blank" rel="noopener">
+        <img src="https://res.cloudinary.com/ddqzltwv6/image/upload/v1480895001/fluid-simulator/ss5.png" alt="Fluid Simulator screenshot" loading="lazy">
+        <div>
+          <h3>Fluid Simulator</h3>
+          <p>An interactive Navier–Stokes fluid simulation in the browser.</p>
+          <div class="tags">JavaScript · HTML5 Canvas · CSS3</div>
+        </div>
+      </a>
+      <a class="project" href="https://github.com/clekili/boardflix" target="_blank" rel="noopener">
+        <img src="https://res.cloudinary.com/ddqzltwv6/image/upload/v1480895064/ss_mgzisy.png" alt="Boardflix screenshot" loading="lazy">
+        <div>
+          <h3>Boardflix</h3>
+          <p>A full-stack web app for board sports videos.</p>
+          <div class="tags">Ruby on Rails · PostgreSQL · React/Redux</div>
+        </div>
+      </a>
+    </div>
+  </section>
 
-    <a href="http://stackoverflow.com/users/4711109/can-lekili" target="_blank">
-      <div class="button">
-        <img src="https://res.cloudinary.com/ddqzltwv6/image/upload/v1478757223/social/stackoverflow.png" height="50" width="50" alt="" />
+  <section id="background">
+    <div class="eyebrow">Background</div>
+    <h2>Education &amp; honors</h2>
+    <div class="two-col">
+      <div>
+        <h4>Education</h4>
+        <ul class="plain">
+          <li><strong>Utrecht University</strong>, 2013–2015<br>Theoretical physics: quantum field theory, general relativity, modeling &amp; simulation</li>
+          <li><strong>Boğaziçi University</strong>, Istanbul</li>
+        </ul>
       </div>
-    </a>
-  </div>
+      <div>
+        <h4>Honors</h4>
+        <ul class="plain">
+          <li>Utrecht Excellence Scholarship</li>
+          <li>Boğaziçi University Academic Excellence Scholarship</li>
+          <li>TÜBİTAK Academic Success Scholarship</li>
+        </ul>
+        <h4 style="margin-top:24px">Languages</h4>
+        <ul class="plain">
+          <li>English, Turkish (native/bilingual) · German (working)</li>
+        </ul>
       </div>
-      <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/2.2.2/jquery.min.js'></script>
-      <script src='https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js'></script>
-      <script src='js/particles.min.js'></script>
+    </div>
+  </section>
 
-      <script src="js/index.js"></script>
-  </body>
+  <section id="contact">
+    <div class="eyebrow">Contact</div>
+    <h2>Get in touch</h2>
+    <div class="contact-links">
+      <a class="chip" href="mailto:clekili@gmail.com">clekili@gmail.com</a>
+      <a class="chip" href="https://www.linkedin.com/in/canlekili/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="chip" href="https://github.com/clekili" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="chip" href="https://stackoverflow.com/users/4711109/can-lekili" target="_blank" rel="noopener">Stack Overflow ↗</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Can Lekili</div>
+</footer>
+
+</body>
 </html>
